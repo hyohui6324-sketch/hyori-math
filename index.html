@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>효리영재 사고력수학 | 수업 상담 신청</title>
+  <style>
+    :root {
+      --bg: #faf8f4;
+      --surface: #ffffff;
+      --surface-soft: #f3efe6;
+      --border: #e4ded2;
+      --border-strong: #cfc6b4;
+      --text: #1c221f;
+      --text-muted: #5c6660;
+      --accent: #1b6b54;
+      --accent-soft: #e6f2ee;
+      --accent-text: #ffffff;
+      --warm: #c97316;
+      --warm-soft: #fdf3e7;
+      --danger: #c43c35;
+      --danger-soft: #fdeceb;
+      --shadow: 0 8px 28px rgba(28, 34, 31, 0.06);
+      --radius: 16px;
+      --radius-sm: 11px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #131816;
+        --surface: #1b221f;
+        --surface-soft: #232c28;
+        --border: #2e3934;
+        --border-strong: #415049;
+        --text: #f1eee8;
+        --text-muted: #a2aea8;
+        --accent: #3ea887;
+        --accent-soft: #1b362d;
+        --accent-text: #0d1512;
+        --warm: #f0a44b;
+        --warm-soft: #312517;
+        --danger: #f0716b;
+        --danger-soft: #361e1d;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    body {
+      padding-bottom: calc(36px + env(safe-area-inset-bottom));
+    }
+
+    .wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 18px 16px 24px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--warm));
+    }
+
+    .hero-eyebrow {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--warm);
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 25px;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 14.5px;
+    }
+
+    .wait-notice {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--warm-soft);
+      border: 1px solid rgba(201, 115, 22, 0.3);
+      color: var(--text);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    .wait-notice strong {
+      display: block;
+      color: var(--warm);
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-head h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .req-note {
+      font-size: 12.5px;
+      color: var(--warm);
+      font-weight: 600;
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-label {
+      display: block;
+      font-weight: 700;
+      font-size: 14.5px;
+      margin-bottom: 6px;
+    }
+
+    .req {
+      color: var(--warm);
+      margin-left: 2px;
+    }
+
+    .field-hint {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      user-select: none;
+    }
+
+    .option-item:has(input:checked) {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .option-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      margin: 0;
+    }
+
+    .sub-input {
+      margin-top: 8px;
+      display: none;
+    }
+
+    .sub-input.open {
+      display: block;
+    }
+
+    .schedule-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .day-row {
+      display: grid;
+      grid-template-columns: 26px repeat(6, minmax(0, 1fr));
+      gap: 5px;
+      align-items: center;
+    }
+
+    .day-row.sat-row {
+      grid-template-columns: 26px 1fr;
+      align-items: start;
+    }
+
+    .sat-slots {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+    }
+
+    .day-name {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .time-pill {
+      position: relative;
+      display: block;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .time-pill input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .time-pill span {
+      display: block;
+      padding: 8px 4px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 9px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      transition: all 0.15s;
+    }
+
+    .time-pill input:checked + span {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .consent-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-top: 8px;
+    }
+
+    .consent-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .consent-check input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .privacy-toggle {
+      margin-top: 10px;
+      background: none;
+      border: 0;
+      padding: 0;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .privacy-detail {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .privacy-detail.open {
+      display: block;
+    }
+
+    .privacy-detail p {
+      margin: 0 0 6px;
+    }
+
+    .error-banner {
+      display: none;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .error-banner.show {
+      display: block;
+    }
+
+    .submit-btn {
+      width: 100%;
+      border: 0;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: var(--accent-text);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 14px 18px;
+      cursor: pointer;
+      margin-top: 16px;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .submit-btn:active {
+      transform: scale(0.99);
+    }
+
+    .success-box {
+      display: none;
+      text-align: center;
+      padding: 30px 18px;
+    }
+
+    .success-box.show {
+      display: block;
+    }
+
+    .success-badge {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+
+    .success-box h2 {
+      margin: 0 0 8px;
+      font-size: 21px;
+    }
+
+    .success-box p {
+      margin: 0 0 18px;
+      color: var(--text-muted);
+      font-size: 14.5px;
+    }
+
+    .summary-card {
+      text-align: left;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      font-size: 13.5px;
+      margin-bottom: 18px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .summary-row:last-child {
+      border-bottom: 0;
+    }
+
+    .summary-key {
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .summary-val {
+      font-weight: 600;
+      text-align: right;
+      word-break: keep-all;
+    }
+
+    .secondary-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
+        효리영재 사고력수학
+      </div>
+    </div>
+
+    <div id="formSection">
+      <div class="hero">
+        <div class="hero-eyebrow">1:1 맞춤 수업 상담</div>
+        <h1>수업 상담 신청</h1>
+        <p>학생 정보와 관심 수업을 알려주세요.</p>
+        <div class="wait-notice">
+          <strong>대기 및 상담 안내</strong>
+          많은 분들의 관심과 사랑으로<br />
+          효리영재수학은 현재 1~2년 이상<br />
+          대기중인 아이들이 많습니다.<br />
+          현재 타임이 차있고, 수업에 집중하느라<br />
+          평소 대면상담이나 전화상담을<br />
+          바로 진행하지는 않습니다.<br />
+          대기를 원하시는 분은 아래 적어놓아<br />
+          주시면 신입생 받는 학기초 시기에<br />
+          미리 연락드리겠습니다.
+        </div>
+      </div>
+
+      <form id="consultForm" class="card" novalidate>
+        <div class="card-head">
+          <h2>상담 신청서</h2>
+          <span class="req-note">* 필수 입력</span>
+        </div>
+
+        <div class="error-banner" id="errorBanner"></div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label" for="studentName">학생 이름 <span class="req">*</span></label>
+            <input type="text" id="studentName" name="studentName" placeholder="예: 김하은" required />
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="school">학교(유치원) <span class="req">*</span></label>
+            <input type="text" id="school" name="school" placeholder="예: 해솔초등학교" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label" for="grade">학년(나이) <span class="req">*</span></label>
+            <select id="grade" name="grade" required>
+              <option value="">선택해 주세요</option>
+              <option value="5세">5세</option>
+              <option value="6세">6세</option>
+              <option value="7세">7세</option>
+              <option value="초1">초1</option>
+              <option value="초2">초2</option>
+              <option value="초3">초3</option>
+              <option value="초4">초4</option>
+              <option value="초5">초5</option>
+              <option value="초6">초6</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="phone">보호자 연락처 <span class="req">*</span></label>
+            <input type="tel" id="phone" name="phone" placeholder="010-0000-0000" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="neighborhood">사시는 동네(단지)</label>
+          <input type="text" id="neighborhood" name="neighborhood" placeholder="예: 가람마을 1단지, 동패동 OO아파트 등" />
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="course">관심 수업 <span class="req">*</span></label>
+          <select id="course" name="course" required>
+            <option value="">선택해 주세요</option>
+            <option value="사고력 수학">사고력 수학</option>
+            <option value="영재·심화 사고력">영재·심화 사고력</option>
+            <option value="교과·사고력 수업 모두">교과·사고력 수업 모두</option>
+            <option value="레벨테스트 후 상담">레벨테스트 후 상담</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <span class="field-label">어떤 방식으로 수학을 배워 왔나요?</span>
+          <p class="field-hint">현재 또는 이전에 해 본 학습을 모두 골라 주세요.</p>
+          <div class="option-list">
+            <label class="option-item"><input type="checkbox" name="history" value="학교·유치원 외 수학 학습은 처음" /><span>학교·유치원 외 수학 학습은 처음</span></label>
+            <label class="option-item"><input type="checkbox" name="history" value="가정학습 (보호자 지도·혼자 공부)" /><span>가정학습 (보호자 지도·혼자 공부)</span></label>
+            <label class="option-item"><input type="checkbox" name="history" value="학습지·방문 수업" /><span>학습지·방문 수업</span></label>
+            <label class="option-item"><input type="checkbox" name="history" value="교과수학 학원·공부방" /><span>교과수학 학원·공부방</span></label>
+            <label class="option-item"><input type="checkbox" name="history" value="사고력수학 학원·공부방" /><span>사고력수학 학원·공부방</span></label>
+            <label class="option-item"><input type="checkbox" id="historyOtherCheck" name="history" value="기타" /><span>기타 (직접 입력)</span></label>
+          </div>
+          <div class="sub-input" id="historyOtherWrap">
+            <input type="text" id="historyOtherText" placeholder="기타 학습 방식을 적어 주세요" />
+          </div>
+          <div style="margin-top: 10px;">
+            <input type="text" id="academyName" placeholder="다니던 학원이 있다면 학원명을 적어 주세요 (선택)" />
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">수학 수업을 통해 우리 아이가 어떤 힘을 키우면 좋을까요? <span class="req">*</span></span>
+          <p class="field-hint">원하시는 항목을 모두 선택해 주세요.</p>
+          <div class="option-list">
+            <label class="option-item"><input type="checkbox" name="goals" value="수학에 흥미와 즐거움 느끼기" /><span>수학에 흥미와 즐거움 느끼기</span></label>
+            <label class="option-item"><input type="checkbox" name="goals" value="연산을 정확하고 능숙하게 하기" /><span>연산을 정확하고 능숙하게 하기</span></label>
+            <label class="option-item"><input type="checkbox" name="goals" value="교과 개념을 탄탄하게 이해하기" /><span>교과 개념을 탄탄하게 이해하기</span></label>
+            <label class="option-item"><input type="checkbox" name="goals" value="문장제의 핵심 파악하기" /><span>문장제의 핵심 파악하기</span></label>
+            <label class="option-item"><input type="checkbox" name="goals" value="다양한 방법으로 생각하는 사고력 키우기" /><span>다양한 방법으로 생각하는 사고력 키우기</span></label>
+            <label class="option-item"><input type="checkbox" name="goals" value="심화·영재 문제에 도전하기" /><span>심화·영재 문제에 도전하기</span></label>
+            <label class="option-item"><input type="checkbox" name="goals" value="오답을 스스로 확인하고 고치기" /><span>오답을 스스로 확인하고 고치기</span></label>
+            <label class="option-item"><input type="checkbox" name="goals" value="집중해서 끝까지 풀어 보기" /><span>집중해서 끝까지 풀어 보기</span></label>
+            <label class="option-item"><input type="checkbox" name="goals" value="아이에게 맞는 속도로 꾸준히 공부하는 습관 기르기" /><span>아이에게 맞는 속도로 꾸준히 공부하는 습관 기르기</span></label>
+            <label class="option-item"><input type="checkbox" name="goals" value="작은 성취를 쌓으며 수학 자신감 키우기" /><span>작은 성취를 쌓으며 수학 자신감 키우기</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="progress">지금 수학을 어디까지 배우고 있나요?</label>
+          <p class="field-hint">교재나 단원을 간단히 적어 주세요. 예) 교과는 3학년 분수, 연산은 곱셈 연습 중</p>
+          <textarea id="progress" name="progress" placeholder="현재 진행 중인 교재나 단원을 편하게 적어 주세요"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="question">아이에 대해 알려주실 말씀이나 궁금한 점 있으시면 적어주세요~^^</label>
+          <p class="field-hint">예: 레벨테스트는 어떻게 진행되나요? 아이의 성향이나 평소 학습 습관 등</p>
+          <textarea id="question" name="question" placeholder="편하게 자유롭게 남겨 주세요"></textarea>
+        </div>
+
+        <div class="field">
+          <span class="field-label">가능한 수업 시간대 모두 선택</span>
+          <p class="field-hint">여러 칸을 고를 수 있어요 (선택).</p>
+          <div class="schedule-grid" id="scheduleGrid"></div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="startWhen">수업을 언제부터 시작하고 싶으세요?</label>
+          <select id="startWhen" name="startWhen">
+            <option value="">선택해 주세요</option>
+            <option value="가능한 한 빨리">가능한 한 빨리</option>
+            <option value="다음 달부터">다음 달부터</option>
+            <option value="방학부터">방학부터</option>
+            <option value="기타">기타</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <span class="field-label">학원을 알게 되신 경로</span>
+          <div class="option-list">
+            <label class="option-item"><input type="radio" name="referral" value="SNS 검색 (인스타·블로그·네이버)" /><span>SNS 검색 (인스타·블로그·네이버)</span></label>
+            <label class="option-item"><input type="radio" name="referral" value="지인 소개" /><span>지인 소개</span></label>
+            <label class="option-item"><input type="radio" name="referral" value="현수막·전단지·지나가다 봄" /><span>현수막·전단지·지나가다 봄</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="referrerName">혹시 소개해 주신 분이 있으신가요?</label>
+          <p class="field-hint">소개 위주로 먼저 받기에, 소개해 주신 분이 있으시면 성함이나 재원생 이름을 꼭 적어 주세요.</p>
+          <input type="text" id="referrerName" placeholder="예: 김OO 어머님 / OOO 학생" />
+        </div>
+
+        <div class="consent-box">
+          <label class="consent-check">
+            <input type="checkbox" id="consent" required />
+            <span>보호자로서 학생과 보호자의 개인정보를 상담 접수에 수집·이용하는 데 동의합니다. <span class="req">*</span></span>
+          </label>
+          <button type="button" class="privacy-toggle" id="privacyToggle">수집 항목과 보관 기간 보기</button>
+          <div class="privacy-detail" id="privacyDetail">
+            <p><strong>수집 항목:</strong> 학생 이름, 학교(유치원), 학년(나이), 사시는 동네(단지), 보호자 연락처, 관심 수업, 학습 이력·목표, 희망 수업 시간대, 문의 내용</p>
+            <p><strong>이용 목적:</strong> 신청 확인, 상담 대기 접수 및 등록 안내</p>
+            <p><strong>보관 기간:</strong> 상담 대기 안내 및 등록 상담 완료 시까지(최대 2년) 보관 후 파기됩니다.</p>
+            <p><strong>동의 안내:</strong> 동의하지 않으실 수 있으나, 동의하지 않으면 온라인 상담 신청을 제출할 수 없어요.</p>
+          </div>
+        </div>
+
+        <button type="submit" id="submitBtn" class="submit-btn">상담대기 신청</button>
+      </form>
+
+      <div id="successBox" class="card success-box">
+        <div class="success-badge">✓</div>
+        <h2>상담대기 신청이 접수되었어요!</h2>
+        <p>남겨주신 소중한 정보 잘 받았습니다. 신입생 모집 시기에 맞춰 미리 연락드릴게요.</p>
+        <div class="summary-card" id="summaryCard"></div>
+        <button type="button" class="secondary-btn" id="resetFormBtn">새 신청서 작성하기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const FORM_ENDPOINT = "https://docs.google.com/forms/d/e/1FAIpQLSc9hgQqugIhwjV5lvMNfVHmYHiwFrJRVySbIRHHtGHE9pXCCA/formResponse";
+      const DAYS = ["월", "화", "수", "목", "금"];
+      const HOURS = ["1시", "2시", "3시", "4시", "5시", "6시"];
+      const SAT_HOURS = [
+        { label: "9시", value: "토요일 오전 9시" },
+        { label: "10시", value: "토요일 오전 10시" },
+        { label: "11시", value: "토요일 오전 11시" },
+        { label: "12시", value: "토요일 오후 12시" },
+        { label: "1시", value: "토요일 오후 1시" },
+        { label: "2시", value: "토요일 오후 2시" },
+        { label: "3시", value: "토요일 오후 3시" }
+      ];
+
+      const grid = document.getElementById("scheduleGrid");
+      DAYS.forEach((day) => {
+        const row = document.createElement("div");
+        row.className = "day-row";
+        const label = document.createElement("div");
+        label.className = "day-name";
+        label.textContent = day;
+        row.appendChild(label);
+
+        HOURS.forEach((hr) => {
+          const pill = document.createElement("label");
+          pill.className = "time-pill";
+          const input = document.createElement("input");
+          input.type = "checkbox";
+          input.name = "slots";
+          input.value = `${day}요일 오후 ${hr}`;
+          const span = document.createElement("span");
+          span.textContent = hr;
+          pill.appendChild(input);
+          pill.appendChild(span);
+          row.appendChild(pill);
+        });
+        grid.appendChild(row);
+      });
+
+      const satRow = document.createElement("div");
+      satRow.className = "day-row sat-row";
+      const satLabel = document.createElement("div");
+      satLabel.className = "day-name";
+      satLabel.textContent = "토";
+      satLabel.style.paddingTop = "8px";
+      satRow.appendChild(satLabel);
+      const satSlots = document.createElement("div");
+      satSlots.className = "sat-slots";
+      SAT_HOURS.forEach((slot) => {
+        const pill = document.createElement("label");
+        pill.className = "time-pill";
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.name = "slots";
+        input.value = slot.value;
+        const span = document.createElement("span");
+        span.textContent = slot.label;
+        pill.appendChild(input);
+        pill.appendChild(span);
+        satSlots.appendChild(pill);
+      });
+      satRow.appendChild(satSlots);
+      grid.appendChild(satRow);
+
+      const historyOtherCheck = document.getElementById("historyOtherCheck");
+      const historyOtherWrap = document.getElementById("historyOtherWrap");
+      historyOtherCheck.addEventListener("change", () => {
+        historyOtherWrap.classList.toggle("open", historyOtherCheck.checked);
+      });
+
+      const privacyToggle = document.getElementById("privacyToggle");
+      const privacyDetail = document.getElementById("privacyDetail");
+      privacyToggle.addEventListener("click", () => {
+        privacyDetail.classList.toggle("open");
+      });
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      const form = document.getElementById("consultForm");
+      const errorBanner = document.getElementById("errorBanner");
+      const successBox = document.getElementById("successBox");
+      const summaryCard = document.getElementById("summaryCard");
+      const submitBtn = document.getElementById("submitBtn");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        errorBanner.classList.remove("show");
+
+        const studentName = document.getElementById("studentName").value.trim();
+        const school = document.getElementById("school").value.trim();
+        const grade = document.getElementById("grade").value;
+        const phone = document.getElementById("phone").value.trim();
+        const neighborhood = document.getElementById("neighborhood").value.trim();
+        const course = document.getElementById("course").value;
+        const goals = Array.from(document.querySelectorAll('input[name="goals"]:checked')).map((el) => el.value);
+        const consent = document.getElementById("consent").checked;
+
+        if (!studentName || !school || !grade || !phone || !course) {
+          showError("학생 이름, 학교(유치원), 학년, 연락처, 관심 수업을 모두 입력해 주세요.");
+          return;
+        }
+        if (goals.length === 0) {
+          showError("수학 수업을 통해 키우고 싶은 힘을 1개 이상 선택해 주세요.");
+          return;
+        }
+        if (!consent) {
+          showError("개인정보 수집·이용에 동의해 주세요.");
+          return;
+        }
+
+        const historyChecks = Array.from(document.querySelectorAll('input[name="history"]:checked')).map((el) => el.value);
+        const historyExtra = document.getElementById("historyOtherText").value.trim();
+
+        const academyName = document.getElementById("academyName").value.trim();
+        const progress = document.getElementById("progress").value.trim();
+        const question = document.getElementById("question").value.trim();
+        const slots = Array.from(document.querySelectorAll('input[name="slots"]:checked')).map((el) => el.value);
+        const startWhen = document.getElementById("startWhen").value;
+        const referralEl = document.querySelector('input[name="referral"]:checked');
+        const referral = referralEl ? referralEl.value : "";
+        const referrerName = document.getElementById("referrerName").value.trim();
+
+        const params = new URLSearchParams();
+        params.append("entry.1058258170", studentName);
+        params.append("entry.1043696738", school);
+        params.append("entry.2119101127", grade);
+        params.append("entry.313238257", phone);
+        if (neighborhood) params.append("entry.1795902297", neighborhood);
+        params.append("entry.1630715975", course);
+        historyChecks.forEach((v) => params.append("entry.798701439", v));
+        if (academyName) params.append("entry.1986260683", academyName);
+        goals.forEach((v) => params.append("entry.497349088", v));
+        if (progress) params.append("entry.737845726", progress);
+        const combinedQuestion = historyChecks.includes("기타") && historyExtra
+          ? (question ? `${question}\n[이전 학습 기타: ${historyExtra}]` : `[이전 학습 기타: ${historyExtra}]`)
+          : question;
+        if (combinedQuestion) params.append("entry.1014859984", combinedQuestion);
+
+        const dayOrder = ["월요일", "화요일", "수요일", "목요일", "금요일", "토요일"];
+        const pickedDays = dayOrder.filter((d) => slots.some((s) => s.startsWith(d)));
+        pickedDays.forEach((d) => params.append("entry.1940217749", d));
+        if (slots.length) params.append("entry.1865410659", slots.join(", "));
+        if (startWhen) params.append("entry.977044848", startWhen);
+        if (referral) params.append("entry.1084991953", referral);
+        if (referrerName) params.append("entry.1933156874", referrerName);
+        params.append("entry.8329662", "보호자로서 학생과 보호자의 개인정보를 상담 접수에 수집·이용하는 데 동의합니다.");
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "신청서 전송 중...";
+
+        try {
+          await fetch(FORM_ENDPOINT, {
+            method: "POST",
+            mode: "no-cors",
+            headers: {
+              "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+            },
+            body: params.toString()
+          });
+
+          summaryCard.innerHTML = `
+            <div class="summary-row"><span class="summary-key">학생</span><span class="summary-val">${escapeHtml(studentName)} (${escapeHtml(grade)} · ${escapeHtml(school)})</span></div>
+            <div class="summary-row"><span class="summary-key">연락처</span><span class="summary-val">${escapeHtml(phone)}</span></div>
+            ${neighborhood ? `<div class="summary-row"><span class="summary-key">동네(단지)</span><span class="summary-val">${escapeHtml(neighborhood)}</span></div>` : ""}
+            <div class="summary-row"><span class="summary-key">관심 수업</span><span class="summary-val">${escapeHtml(course)}</span></div>
+            <div class="summary-row"><span class="summary-key">희망 시간</span><span class="summary-val">${slots.length ? escapeHtml(slots.join(", ")) : "미지정"}</span></div>
+          `;
+
+          form.classList.add("hidden");
+          successBox.classList.add("show");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } catch (err) {
+          showError("전송 중 잠시 문제가 생겼습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "상담대기 신청";
+        }
+      });
+
+      function showError(msg) {
+        errorBanner.textContent = msg;
+        errorBanner.classList.add("show");
+        errorBanner.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      document.getElementById("resetFormBtn").addEventListener("click", () => {
+        form.reset();
+        historyOtherWrap.classList.remove("open");
+        successBox.classList.remove("show");
+        form.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    })();
+  </script>
+</body>
+</html>
